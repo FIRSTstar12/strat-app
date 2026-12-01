@@ -67,7 +67,7 @@ while True:
         clear()
         break
 
-    if choice < 1 or choice > 14:
+    if choice < 1 or choice > 15:
         clear()
         print("Invalid choice")
         input("Press Enter to continue...")
