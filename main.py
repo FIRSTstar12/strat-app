@@ -16,6 +16,7 @@ import json
 # connection = checkInternet()
 terminate = False
 TBAConnection = True
+currentYear = datetime.now().year
 
 
 if os.path.exists("teamInfo") == False:
@@ -159,14 +160,32 @@ while True:
             clear()
             currentYear = datetime.now().year
             compareAlliances(buildAlliance(), buildAlliance(), currentYear)
-        elif choice == 6:  # prints match info
+        elif choice == 6:  # pulls and predicts data for next match
             clear()
             if not internet.lower() == "y":
                 print("You do not have an internet connection, so you cannot pull match data.")
                 input("Press Enter to continue...")
                 continue
-            matchCode = input("Please enter the match code: ")
-            print(getMatchInfo(matchCode))
+            eventCode = input("Please enter the event code: ")
+            matchNumber = input("Please enter the match number: ")
+            matchStage = input("Please enter the match stage(quals = qm): ")
+
+            matchCode = f"{eventCode}_{matchStage}{matchNumber}"
+
+            info = getMatchInfo(matchCode)
+            redTeams = [team.replace("frc", "")
+                        for team in info["alliances"]["red"]["team_keys"]
+                        ]
+            blueTeams = [team.replace("frc", "")
+                         for team in info["alliances"]["blue"]["team_keys"]
+                         ]
+
+            pullMultipleTeamData(redTeams)
+            pullMultipleTeamData(blueTeams)
+
+            compareAlliances(redTeams, blueTeams, currentYear)
+
+            # print(info)
         elif choice == 7:  # prints event info
             clear()
             if not internet.lower() == "y":

@@ -151,7 +151,7 @@ def options():
         "Compare two teams",
         "Predict who will win between two teams",
         "Predict which alliance will win",
-        "Get match data",
+        "Pull the data for a spesific match",
         "Get event data",
         "Pull new team data for one team from The Blue Alliance API",
         "Pull new team data for multiple teams from The Blue Alliance API",

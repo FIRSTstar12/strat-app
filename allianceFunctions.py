@@ -36,14 +36,14 @@ def compareAlliances(alliance1, alliance2, year, internet = "y"):
     alliance1Score = sum(calculateRating(all_stats[team], mins, maxs) for team in alliance1)
     alliance2Score = sum(calculateRating(all_stats[team], mins, maxs) for team in alliance2)
 
-    print(f"Alliance 1 rating: {alliance1Score:.2f}")
-    print(f"Alliance 2 rating: {alliance2Score:.2f}")
+    print(f"Red Alliance rating: {alliance1Score:.2f}")
+    print(f"Blue Alliance rating: {alliance2Score:.2f}")
     print("")
 
     if alliance1Score > alliance2Score:
-        print("Alliance 1 predicted winner")
+        print("Red Alliance predicted winner")
     elif alliance2Score > alliance1Score:
-        print("Alliance 2 predicted winner")
+        print("Blue Alliance predicted winner")
     else:
         print("Predicted Tie")
     # utilityFunctions.#send_notification("Alliance analysis complete!")
