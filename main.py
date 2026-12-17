@@ -1,16 +1,14 @@
 from datetime import datetime
 import os
-from utilityFunctions import checkTBAConnection, clear, get_team_numbers, getLastUpdatedYear, intro, pullTeamData#send_notifcation
+from utilityFunctions import clear, intro, pullTeamData
 from teamFunctions import getTeam, pullMultipleTeamData
 from teamFunctions import calculateStats    
 from teamFunctions import printStats
 from teamFunctions import compareTeams
-from predictionFunctions import getTopThreeAlliances, predictTeams, findBestAlliance
+from predictionFunctions import getTopThreeAlliances, predictTeams
 from allianceFunctions import compareAlliances, buildAlliance, getAllianceDetails
-from utilityFunctions import options, checkInternet
+from utilityFunctions import options
 from eventFunctions import getEventTeams, getMatchInfo, getEventInfo
-from readingData import  getEvents
-import keyboard
 import json
 
 # connection = checkInternet()
